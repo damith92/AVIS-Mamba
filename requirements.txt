@@ -1,0 +1,7 @@
+# Install matching torch, torchvision and torchaudio builds first (README.md).
+torch>=2.6
+torchvision>=0.21
+torchaudio>=2.6
+decord==0.6.0
+numpy>=1.26,<3
+opencv-python-headless==4.11.0.86

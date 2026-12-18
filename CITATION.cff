@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this implementation, please cite the AViS-Mamba paper."
+type: software
+title: "AViS-Mamba"
+authors:
+  - family-names: Senadeera
+    given-names: Damith Chamalke
+  - family-names: Kollias
+    given-names: Dimitrios
+  - family-names: Slabaugh
+    given-names: Gregory
+repository-code: "https://github.com/damith92/AVIS-Mamba"
+url: "https://arxiv.org/abs/2604.03329"
+preferred-citation:
+  type: conference-paper
+  title: "AViS-Mamba: Adaptive Visual Steering of Audio State-Space Dynamics for Violence Detection"
+  authors:
+    - family-names: Senadeera
+      given-names: Damith Chamalke
+    - family-names: Kollias
+      given-names: Dimitrios
+    - family-names: Slabaugh
+      given-names: Gregory
+  year: 2027
+  conference:
+    name: "IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)"
+  url: "https://arxiv.org/abs/2604.03329"
