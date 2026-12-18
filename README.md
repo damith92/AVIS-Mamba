@@ -46,8 +46,8 @@ Download the file for your dataset and save it under the indicated name. The two
 | DVD | `dvd` | 64 × 256 × 256 | [DVD weights][dvd-drive] | `checkpoints/avismamba_dvd.pth` |
 | NTU-CCTV | `ntu` | 64 × 224 × 224 | [NTU-CCTV weights][ntu-drive] | `checkpoints/avismamba_ntu.pth` |
 
-[dvd-drive]: https://drive.google.com/file/d/1PfTNAoJs9vyYoYxGybPCTmXitp2U-kaT/view
-[ntu-drive]: https://drive.google.com/file/d/1PfTNAoJs9vyYoYxGybPCTmXitp2U-kaT/view
+[dvd-drive]: https://drive.google.com/file/d/1U4JXVncNLBGsjcHQUmg18Jknpu8q_FZG/view
+[ntu-drive]: https://drive.google.com/file/d/1GrVxQINSR68IizBXZ9T-8zs72hzDi2RO/view
 
 > [!IMPORTANT]
 > These archived runs load strictly with the indicated profiles. Neither archive has optimizer updates for the audio encoder, and the NTU-CCTV archive lacks learned routing gates, the step-size adapter and the adaptive loss weight. Treat them as compatibility checkpoints. The five-seed results above come from the paper. See [checkpoint evidence, hashes and limitations](MODEL_ZOO.md) before comparing scores.
