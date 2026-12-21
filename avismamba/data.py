@@ -242,8 +242,7 @@ class ClipDataset(Dataset):
         path = self.root / clip_id
         segment, crop = divmod(view, CROPS)
         train = self.split == "train"
-        # The research loader applied random training crops during validation.
-        # Use a deterministic center crop here, keeping the same temporal bins.
+        # Use a deterministic center crop for validation.
         if self.split == "val":
             crop = 1
         frames, indices, fps = _video_frames(path, self.split, segment)

@@ -57,7 +57,7 @@ def scan_reference(u, delta, A, B, C, D, z, delta_bias):
 
 
 class Steering(nn.Module):
-    """Low-rank update with clip-wise or archived token-wise conditioning."""
+    """Apply a low-rank update conditioned on visual context."""
 
     def __init__(self, dim_in, dim_out, rank, cfg):
         super().__init__()
@@ -93,11 +93,7 @@ class Steering(nn.Module):
 
 
 class Mixer(nn.Module):
-    """Checkpoint-compatible visual or audio mixer.
-
-    The archived audio path only scans forward. The paper profile applies a
-    shared visual controller to the two directions of the audio block.
-    """
+    """Selective state-space mixer for visual or audio tokens."""
 
     def __init__(self, cfg: Config, audio: bool):
         super().__init__()

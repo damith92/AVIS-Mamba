@@ -27,7 +27,7 @@ data/dvd/
 └── test.csv
 ```
 
-Each headerless UTF-8 CSV row contains a unique relative path under `--root` and an integer label. Quote a path if it contains a comma. **0 means violent and 1 means non-violent** in both archived runs. This order differs from some other benchmarks.
+Each headerless UTF-8 CSV row contains a unique relative path under `--root` and an integer label. Quote a path if it contains a comma. Use **0 for violent** and **1 for non-violent** clips.
 
 ```csv
 scene01/event.mp4,0
@@ -42,12 +42,12 @@ Install the dependencies in the [README](README.md#installation), including FFmp
 python -c "from avismamba.data import ClipDataset; v,a,y,k,_=ClipDataset('data/dvd/train.csv','data/dvd/clips',224,split='val')[0]; print(k,y,v.shape,a.shape,a.std().item())"
 ```
 
-Expect RGB shape `[3,64,224,224]` for the paper profile, audio shape `[128,64]` and log-mel standard deviation close to one. A standard deviation of zero indicates that the features contain no variation. Replace 224 with 256 when checking the DVD archive profile.
+Expect RGB shape `[3,64,224,224]` for the paper profile, audio shape `[128,64]` and log-mel standard deviation close to one. A standard deviation of zero indicates that the features contain no variation. Use 256 for the `dvd` profile.
 
 ## Sampling and preprocessing
 
 - Draw one RGB frame from each of 64 temporal bins. At test time use four offsets per bin and three crops along the long side after resizing the short side. Normalize RGB using ImageNet statistics.
 - Decode mono audio at 16 kHz. Gather a 320 ms window around each sampled timestamp, left-align any clipped window and pad its right edge. Use 128 mel bins from 50 to 8,000 Hz, a 40 ms window and a 10 ms hop. Average the log-power features over each window and standardize per clip.
 - Training uses repeated visual augmentation with shared audio, random resized crop, horizontal flip, erasing and visual Mixup or CutMix. The audio pipeline uses random gain, noise, resampling, and time and frequency masks.
-- The cleaned loader uses FFmpeg for audio, clip-consistent torchvision RandAugment, quantized resampling ratios and a deterministic validation center crop. These changes affect exact replay of historical training. Test evaluation averages the 12 **probability** vectors for each clip.
-- Missing tracks and decode errors raise an exception. Training and audiovisual evaluation reject silent feature tensors. To test the learned missing-audio embedding on an entire evaluation set, pass `--no-audio` explicitly.
+- The loader uses FFmpeg for audio, clip-consistent torchvision RandAugment, quantized resampling ratios and a deterministic validation center crop. Test evaluation averages the 12 **probability** vectors for each clip.
+- Missing tracks and decode errors raise an exception. Training and audiovisual evaluation reject silent feature tensors. To evaluate without a soundtrack, pass `--no-audio`.

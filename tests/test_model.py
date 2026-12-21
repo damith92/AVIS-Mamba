@@ -100,7 +100,7 @@ class ModelTests(unittest.TestCase):
             torch.save({"model": original.state_dict()}, path)
             with self.assertRaisesRegex(ValueError, "does not match"):
                 load_weights(altered, path)
-            with self.assertRaisesRegex(ValueError, "no routing"):
+            with self.assertRaisesRegex(ValueError, "Gate override"):
                 altered.set_gate_override(1)
             copy = AViSMamba(SMALL)
             load_weights(copy, path)

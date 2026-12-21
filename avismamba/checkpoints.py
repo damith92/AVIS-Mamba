@@ -27,8 +27,7 @@ def sha256(path):
 
 
 def read_checkpoint(path):
-    """The two training archives use different NumPy scalar module paths."""
-    # Only the archived runs need Namespace and float64 learning-rate metadata.
+    """Read weights and training metadata with support for NumPy 1.x and 2.x."""
     scalar = np._core.multiarray.scalar if hasattr(np, "_core") else np.core.multiarray.scalar
     allowed = [
         argparse.Namespace,

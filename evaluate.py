@@ -82,9 +82,7 @@ def parse_args(argv=None):
     parser.add_argument("--device", choices=("cuda", "cpu"), default="cuda")
     parser.add_argument("--precision", choices=("bf16", "fp32"), default="bf16")
     modes = parser.add_mutually_exclusive_group()
-    modes.add_argument(
-        "--no-audio", action="store_true", help="Bypass audio (learned embedding for archives)"
-    )
+    modes.add_argument("--no-audio", action="store_true", help="Evaluate without the soundtrack")
     modes.add_argument(
         "--force-gate", type=float, help="Set every routing gate to a number in [0,1]"
     )
@@ -98,7 +96,7 @@ def parse_args(argv=None):
     if args.force_gate is not None and (
         not PROFILES[args.profile].gate or not 0 <= args.force_gate <= 1
     ):
-        parser.error("--force-gate requires a gated profile and a value in [0,1].")
+        parser.error("Check the selected profile and use a --force-gate value in [0,1].")
     if args.output and args.output.resolve() in {
         p.resolve() for p in (args.weights, args.clip, args.manifest) if p
     }:

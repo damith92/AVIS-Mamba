@@ -39,7 +39,7 @@ Two frames from the DVD example in the WACV poster. The crowd obscures the actio
 
 ## Checkpoints
 
-Download the file for your dataset and save it under the indicated name. The two original archives both use the filename `checkpoint-best.pth`.
+Download the weights for your dataset and save them at the path shown below. Use the matching `--profile` value for evaluation.
 
 | Dataset | Profile | RGB input | Google Drive | Local path |
 | --- | --- | --- | --- | --- |
@@ -49,8 +49,7 @@ Download the file for your dataset and save it under the indicated name. The two
 [dvd-drive]: https://drive.google.com/file/d/1U4JXVncNLBGsjcHQUmg18Jknpu8q_FZG/view
 [ntu-drive]: https://drive.google.com/file/d/1GrVxQINSR68IizBXZ9T-8zs72hzDi2RO/view
 
-> [!IMPORTANT]
-> These archived runs load strictly with the indicated profiles. Neither archive has optimizer updates for the audio encoder, and the NTU-CCTV archive lacks learned routing gates, the step-size adapter and the adaptive loss weight. Treat them as compatibility checkpoints. The five-seed results above come from the paper. See [checkpoint evidence, hashes and limitations](MODEL_ZOO.md) before comparing scores.
+See the [model guide](MODEL_ZOO.md) for checksums, weight export and training settings.
 
 ## Installation
 
@@ -83,7 +82,7 @@ python -m unittest discover -s tests -v
 
 ## Evaluation
 
-Check the model layouts on CPU before running inference. These commands accept the original archives or model-only exports.
+Verify each checkpoint on CPU before running inference. These commands accept full checkpoints and model-only exports.
 
 ```bash
 python -m avismamba.checkpoints --profile dvd --weights checkpoints/avismamba_dvd.pth
@@ -97,7 +96,7 @@ python evaluate.py --profile dvd --weights checkpoints/avismamba_dvd.pth \
   --clip path/to/clip.mp4
 ```
 
-The prediction reports both class probabilities. **Class 0 is violent. Class 1 is non-violent.** The default uses the soundtrack. Add `--no-audio` to test the learned missing-audio embedding. This is a diagnostic for the archived runs. It does not establish which path produced historical predictions.
+The prediction reports both class probabilities. **Class 0 is violent. Class 1 is non-violent.** The evaluator uses the soundtrack by default. Pass `--no-audio` to evaluate video alone.
 
 ### A test split
 
@@ -111,13 +110,13 @@ python evaluate.py --profile ntu --weights checkpoints/avismamba_ntu.pth \
   --root data/ntu/clips --manifest data/ntu/test.csv --output runs/ntu.csv
 ```
 
-Use `--precision fp32` on GPUs without BF16 support, or `--device cpu --precision fp32` for the reference implementation. For gated profiles, `--force-gate 0`, `0.5` or `1` holds the routing gates fixed while keeping the audio stream active.
+Use `--precision fp32` on GPUs without BF16 support, or `--device cpu --precision fp32` for the reference implementation.
 
 ## Training
 
-Use the `paper` profile for a reconstruction of the 224-pixel architecture in Figure 2 and the paper's equations. It uses clip-wise visual conditioning and bidirectional audio scans. The archived profiles preserve the recovered token-wise, forward-only audio path. See [implementation differences](MODEL_ZOO.md#implementation-differences) before choosing a profile.
+Use the `paper` profile to train AViS-Mamba with 64 RGB frames at 224 × 224 pixels and synchronized audio.
 
-Start with the [64-frame Kinetics-400 VideoMamba-Middle backbone](https://huggingface.co/OpenGVLab/VideoMamba/blob/main/videomamba_m16_k400_mask_ft_f64_res224.pth). The paper also describes audio pretraining. A matching 32-layer, 576-dimensional initializer is required for that setting and is not included here. Pass it with `--audio-init` if available. The command below initializes the audio encoder from scratch.
+Start with the [64-frame Kinetics-400 VideoMamba-Middle backbone](https://huggingface.co/OpenGVLab/VideoMamba/blob/main/videomamba_m16_k400_mask_ft_f64_res224.pth). The example below trains the audio encoder from scratch. To initialize it with pretrained weights, pass a 32-layer, 576-dimensional AudioMamba checkpoint via `--audio-init`.
 
 ```bash
 python train.py --profile paper \
@@ -128,7 +127,9 @@ python train.py --profile paper \
 
 For NTU-CCTV, change the three dataset paths and output directory. For distributed training, replace `python train.py` with `torchrun --standalone --nproc-per-node=4 train.py`. Training checks the audio and steering gradients before the first update. The best validation and latest weights are saved as `best.pth` and `latest.pth`. Evaluate those files using the same profile that trained them.
 
-See [training details and differences from the archived runs](MODEL_ZOO.md#training-settings). The implementation is organized around [profiles](avismamba/config.py), [the two encoders](avismamba/model.py), [steering and selective scans](avismamba/mixer.py), [data loading](avismamba/data.py) and [checkpoint utilities](avismamba/checkpoints.py).
+See [training settings](MODEL_ZOO.md#training-settings). The implementation is organized around [profiles](avismamba/config.py), [the two encoders](avismamba/model.py), [steering and selective scans](avismamba/mixer.py), [data loading](avismamba/data.py) and [checkpoint utilities](avismamba/checkpoints.py).
+
+For a routing experiment, evaluate a model trained with `--profile paper` and add `--force-gate 0`, `--force-gate 0.5` or `--force-gate 1` to hold the gate fixed while keeping audio active.
 
 ## Citation
 

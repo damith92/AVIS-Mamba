@@ -1,6 +1,6 @@
 # Acknowledgements and third-party notices
 
-The AViS-Mamba release adapts the research implementation to a two-stream classifier with explicit video-to-audio steering, adaptive contrastive loss and support for the two archived parameter layouts.
+AViS-Mamba builds on the following projects for video and audio encoding, state-space modeling and clip classification.
 
 | Upstream project | Contribution | Notice |
 | --- | --- | --- |

@@ -119,7 +119,7 @@ class AViSMamba(nn.Module):
         """Fix the routing gates for an intervention, or restore them with None."""
         if value is not None:
             if not self.cfg.gate:
-                raise ValueError("This profile has no routing gates.")
+                raise ValueError("Gate override is unavailable for the selected profile.")
             if not 0 <= value <= 1:
                 raise ValueError("A gate value must be between 0 and 1.")
         for module in self.audio_encoder.modules():
